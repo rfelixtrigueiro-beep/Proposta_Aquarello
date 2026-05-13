@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Acquarello Spa Infantil · Meu App Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand:    #C97BB2;
+  --brand-dk: #7B3A6A;
+  --brand-lt: #F5EAF2;
+  --teal:     #028090;
+  --teal-dk:  #015C68;
+  --teal-lt:  #E0F4F6;
+  --dark:     #0F1923;
+  --dark2:    #1A2535;
+  --text:     #1E293B;
+  --muted:    #64748B;
+  --border:   #E2E8F0;
+  --white:    #FFFFFF;
+  --cream:    #FAFBFC;
+  --amber:    #F59E0B;
+  --red:      #EF4444;
+  --green:    #10B981;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── SCROLL PROGRESS ── */
+#progress-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--teal));
+  width: 0%; z-index: 1000;
+  transition: width 0.1s linear;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 3px; left: 0; right: 0;
+  background: rgba(15,25,35,0.92);
+  backdrop-filter: blur(16px);
+  z-index: 999;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2rem; height: 56px;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 700;
+  color: var(--white);
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo span { color: var(--brand); }
+.nav-links {
+  display: flex; gap: 0; list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0 1rem; height: 56px;
+  display: flex; align-items: center;
+  transition: color 0.2s;
+  text-transform: uppercase;
+  border-bottom: 2px solid transparent;
+}
+.nav-links a:hover { color: var(--white); border-bottom-color: var(--brand); }
+.nav-cta {
+  background: var(--brand);
+  color: var(--white) !important;
+  padding: 0 1.2rem !important;
+  border-radius: 6px;
+  margin-left: 0.5rem;
+  font-weight: 600 !important;
+  height: 36px !important;
+  align-items: center;
+  border-bottom: none !important;
+}
+.nav-cta:hover { background: var(--brand-dk); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: var(--dark);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: 59px;
+}
+.hero-left {
+  background: var(--brand);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: 4rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-icon {
+  font-size: 5rem; margin-bottom: 1.5rem;
+  animation: float 4s ease-in-out infinite;
+  position: relative; z-index: 1;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero-client {
+  font-family: var(--font-display);
+  font-size: 2.4rem; font-weight: 900;
+  color: var(--white); text-align: center;
+  line-height: 1.15; margin-bottom: 0.75rem;
+  position: relative; z-index: 1;
+}
+.hero-sub {
+  font-size: 0.9rem; color: rgba(255,255,255,0.75);
+  text-align: center; position: relative; z-index: 1;
+  letter-spacing: 0.02em;
+}
+.hero-right {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 4rem 3.5rem;
+}
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem; letter-spacing: 0.15em;
+  color: var(--teal); text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.hero-eyebrow::before {
+  content: ''; width: 28px; height: 1px; background: var(--teal);
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 900; color: var(--white);
+  line-height: 1.1; margin-bottom: 1.5rem;
+}
+.hero-title em { color: var(--brand); font-style: normal; }
+.hero-desc {
+  font-size: 1rem; color: rgba(255,255,255,0.6);
+  line-height: 1.75; margin-bottom: 2.5rem;
+  max-width: 480px;
+}
+.hero-meta {
+  display: flex; gap: 2rem; flex-wrap: wrap;
+}
+.hero-stat { text-align: left; }
+.hero-stat .num {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 700;
+  color: var(--white); display: block;
+}
+.hero-stat .lbl {
+  font-size: 0.75rem; color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.3);
+  font-size: 0.75rem; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: fadeup 2s ease-in-out infinite;
+}
+@keyframes fadeup {
+  0%,100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 0.7; transform: translateX(-50%) translateY(-6px); }
+}
+.scroll-hint::after {
+  content: '↓'; font-size: 1.2rem;
+}
+
+/* ── SECTION WRAPPER ── */
+.section {
+  max-width: 1100px; margin: 0 auto;
+  padding: 5rem 2rem;
+}
+.section-alt { background: var(--white); }
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem; letter-spacing: 0.15em;
+  color: var(--teal); text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-eyebrow::before {
+  content: ''; width: 20px; height: 1px; background: var(--teal);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700; color: var(--text);
+  line-height: 1.2; margin-bottom: 0.75rem;
+}
+.section-title em { color: var(--brand); font-style: normal; }
+.section-desc {
+  font-size: 1rem; color: var(--muted);
+  line-height: 1.7; max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+/* ── SOBRE A EMPRESA ── */
+#sobre { background: var(--dark2); }
+#sobre .section { max-width: 1100px; }
+.sobre-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+}
+.sobre-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 700; color: var(--white);
+  line-height: 1.3; margin-bottom: 1.5rem;
+}
+.sobre-tagline em { color: var(--brand); font-style: normal; }
+.sobre-text {
+  font-size: 0.95rem; color: rgba(255,255,255,0.55);
+  line-height: 1.8; margin-bottom: 2rem;
+}
+.sobre-url {
+  font-family: var(--font-mono);
+  font-size: 0.85rem; color: var(--teal);
+  text-decoration: none;
+  border-bottom: 1px solid var(--teal);
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+.sobre-url:hover { color: #4CC9D6; }
+.pilares { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.pilar {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px; padding: 1.25rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+.pilar:hover { background: rgba(201,123,178,0.08); border-color: rgba(201,123,178,0.3); }
+.pilar-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.pilar-title { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+.pilar-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+/* ── DORES ── */
+.dores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.dore-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.dore-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.dore-tag {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+}
+.dore-tag.critico { background: var(--red); color: var(--white); }
+.dore-tag.importante { background: var(--amber); color: var(--white); }
+.dore-tag.evolucao { background: var(--teal); color: var(--white); }
+.dore-body { padding: 1.25rem; }
+.dore-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+.dore-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+/* ── DIVISOR ── */
+.divisor {
+  background: var(--dark);
+  padding: 4.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.divisor::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+  background: linear-gradient(180deg, var(--brand), var(--teal));
+}
+.divisor-num {
+  font-family: var(--font-display);
+  font-size: 6rem; font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  user-select: none; pointer-events: none;
+}
+.divisor-content { position: relative; z-index: 1; }
+.divisor-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem; letter-spacing: 0.18em;
+  color: var(--teal); text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.divisor-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700; color: var(--white);
+}
+.divisor-sub {
+  font-size: 0.9rem; color: rgba(255,255,255,0.4);
+  margin-top: 0.5rem; letter-spacing: 0.02em;
+}
+
+/* ── CRM VETOR ── */
+#crm { background: var(--dark2); }
+.crm-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(2,128,144,0.15);
+  border: 1px solid rgba(2,128,144,0.35);
+  color: #4CC9D6;
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.crm-badge::before { content: '★'; color: var(--amber); }
+.crm-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900; color: var(--white);
+  margin-bottom: 0.75rem;
+}
+.crm-title em { color: var(--teal); font-style: normal; }
+.crm-sub { font-size: 1rem; color: rgba(255,255,255,0.5); margin-bottom: 3rem; max-width: 560px; }
+.crm-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.crm-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 1.5rem;
+  position: relative; overflow: hidden;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.crm-card:hover {
+  background: rgba(2,128,144,0.1);
+  border-color: rgba(2,128,144,0.4);
+  transform: translateY(-3px);
+}
+.crm-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--teal), transparent);
+}
+.crm-card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+.crm-card-title { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+.crm-card-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+/* ── PORTFÓLIO ── */
+.portfolio-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+.portfolio-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.portfolio-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+.portfolio-strip {
+  height: 5px;
+  background: var(--teal);
+}
+.portfolio-strip.brand { background: var(--brand); }
+.portfolio-strip.dark { background: var(--brand-dk); }
+.portfolio-body { padding: 1.5rem; }
+.portfolio-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+.portfolio-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.portfolio-name { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+.portfolio-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+/* ── ROADMAP ── */
+.roadmap {
+  display: flex; gap: 1px;
+  background: var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.fase {
+  flex: 1; background: var(--white);
+  padding: 0;
+  display: flex; flex-direction: column;
+  transition: flex 0.4s ease;
+  cursor: pointer;
+}
+.fase:hover { flex: 1.6; }
+.fase-head {
+  padding: 1rem 1.25rem;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.fase-head.t0 { background: var(--teal); }
+.fase-head.t1 { background: var(--brand); }
+.fase-head.t2 { background: var(--teal); }
+.fase-head.t3 { background: var(--brand); }
+.fase-head.t4 { background: var(--teal); }
+.fase-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem; letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.6); text-transform: uppercase;
+}
+.fase-name { font-size: 0.9rem; font-weight: 700; color: var(--white); }
+.fase-prazo {
+  font-size: 0.75rem; color: rgba(255,255,255,0.65);
+  margin-top: 2px;
+}
+.fase-items { padding: 1.25rem; flex: 1; }
+.fase-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 0.82rem; color: var(--muted);
+  line-height: 1.5; margin-bottom: 0.65rem;
+}
+.fase-item::before {
+  content: ''; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--border);
+  flex-shrink: 0; margin-top: 5px;
+  transition: background 0.2s;
+}
+.fase:hover .fase-item::before { background: var(--teal); }
+.fase-head.t1 ~ .fase-items .fase-item::before,
+.fase-head.t3 ~ .fase-items .fase-item::before { background: var(--border); }
+.fase:hover .fase-head.t1 ~ .fase-items .fase-item::before,
+.fase:hover .fase-head.t3 ~ .fase-items .fase-item::before { background: var(--brand); }
+
+/* ── DISCOVERY ── */
+#discovery { background: var(--dark2); }
+.discovery-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.discovery-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 4px solid var(--teal);
+  border-radius: 0 12px 12px 0;
+  padding: 1.5rem;
+  transition: background 0.2s;
+}
+.discovery-card:hover { background: rgba(255,255,255,0.07); }
+.discovery-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.discovery-title { font-size: 0.95rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+.discovery-desc { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+/* ── INVESTIMENTO ── */
+.inv-grid {
+  display: grid; grid-template-columns: 1fr 320px;
+  gap: 2rem; align-items: start;
+}
+.inv-table { background: var(--white); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.inv-row {
+  display: grid; grid-template-columns: 80px 1fr 120px;
+  align-items: center; padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.15s;
+}
+.inv-row:hover { background: var(--cream); }
+.inv-row:last-child { border-bottom: none; }
+.inv-fase {
+  font-family: var(--font-mono);
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.inv-fase.c0 { color: var(--teal); }
+.inv-fase.c1 { color: var(--brand); }
+.inv-fase.c2 { color: var(--teal); }
+.inv-fase.c3 { color: var(--brand); }
+.inv-fase.c4 { color: var(--teal); }
+.inv-nome { font-size: 0.9rem; color: var(--text); }
+.inv-val { font-size: 1rem; font-weight: 700; color: var(--text); text-align: right; }
+.inv-total {
+  background: var(--dark);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 1.5rem;
+}
+.inv-total-label { font-size: 1rem; font-weight: 600; color: var(--white); }
+.inv-total-val {
+  font-family: var(--font-display);
+  font-size: 1.6rem; font-weight: 700; color: var(--brand);
+}
+.inv-side { display: flex; flex-direction: column; gap: 1.25rem; }
+.inv-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+}
+.inv-card-head {
+  background: var(--teal);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--white);
+}
+.inv-card-body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.inv-plano {
+  background: var(--cream);
+  border-radius: 10px; padding: 1rem;
+}
+.inv-plano-name { font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.inv-plano-sub { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+.inv-plano-val { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--teal); }
+.inv-cond {
+  background: var(--teal-lt);
+  border: 1px solid rgba(2,128,144,0.2);
+  border-radius: 10px; padding: 1rem;
+  font-size: 0.82rem; color: var(--teal-dk);
+  line-height: 1.6;
+}
+
+/* ── ROI ── */
+#roi { background: var(--dark); }
+.roi-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-bottom: 3rem; }
+.roi-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 2rem 1.5rem;
+  text-align: center; position: relative; overflow: hidden;
+  transition: background 0.2s;
+}
+.roi-card:hover { background: rgba(255,255,255,0.07); }
+.roi-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.roi-card:nth-child(1)::after, .roi-card:nth-child(3)::after { background: var(--teal); }
+.roi-card:nth-child(2)::after { background: var(--brand); }
+.roi-card:nth-child(4)::after { background: var(--green); }
+.roi-num {
+  font-family: var(--font-display);
+  font-size: 3rem; font-weight: 900;
+  line-height: 1; margin-bottom: 0.5rem;
+}
+.roi-card:nth-child(1) .roi-num { color: var(--teal); }
+.roi-card:nth-child(2) .roi-num { color: var(--brand); }
+.roi-card:nth-child(3) .roi-num { color: var(--green); }
+.roi-card:nth-child(4) .roi-num { color: #4CC9D6; }
+.roi-label { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+.roi-detail { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.5; }
+.roi-banner {
+  background: rgba(201,123,178,0.12);
+  border: 1px solid rgba(201,123,178,0.25);
+  border-left: 5px solid var(--brand);
+  border-radius: 0 14px 14px 0;
+  padding: 1.75rem 2rem;
+}
+.roi-banner-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.5rem;
+}
+.roi-banner-desc { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+/* ── PRÓXIMOS PASSOS ── */
+#passos { background: var(--dark2); }
+.passos-list { display: flex; flex-direction: column; gap: 1.25rem; max-width: 720px; }
+.passo {
+  display: grid; grid-template-columns: 80px 1fr;
+  align-items: start; gap: 1.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 1.5rem 1.75rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+.passo:hover { background: rgba(255,255,255,0.07); border-color: rgba(201,123,178,0.3); }
+.passo-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem; font-weight: 900;
+  color: var(--brand); line-height: 1;
+  padding-top: 2px;
+}
+.passo-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+.passo-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2.5rem 2rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--white); margin-bottom: 0.5rem;
+}
+.footer-logo span { color: var(--brand); }
+.footer-url { font-family: var(--font-mono); font-size: 0.8rem; color: var(--teal); margin-bottom: 1rem; }
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+
+/* ── ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { min-height: 40vh; }
+  .sobre-grid, .discovery-grid, .inv-grid { grid-template-columns: 1fr; }
+  .dores-grid, .crm-grid, .portfolio-grid { grid-template-columns: 1fr 1fr; }
+  .roadmap { flex-direction: column; }
+  .roi-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .pilares { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .dores-grid, .crm-grid, .portfolio-grid, .roi-grid { grid-template-columns: 1fr; }
+  .pilares { grid-template-columns: 1fr; }
+  .passo { grid-template-columns: 50px 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Meu <span>App</span> Store</div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Empresa</a></li>
+      <li><a href="#dores">Diagnóstico</a></li>
+      <li><a href="#crm">CRM Vetor</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#investimento">Investimento</a></li>
+      <li><a href="#passos" class="nav-cta">Próximos passos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-icon">🌸</div>
+    <div class="hero-client">Acquarello<br>Spa Infantil</div>
+    <div class="hero-sub">Leonardo Moradillo · Aracaju/SE</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-eyebrow">Proposta Comercial · 2025</div>
+    <h1 class="hero-title">
+      Parque tecnológico<br>completo para o seu<br><em>spa infantil</em>
+    </h1>
+    <p class="hero-desc">
+      Do primeiro contato pelo WhatsApp até o pós-evento — tudo integrado, automatizado e fácil de operar, sem precisar de TI interno.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <span class="num">5</span>
+        <span class="lbl">Fases de entrega</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">7</span>
+        <span class="lbl">Módulos integrados</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">4 meses</span>
+        <span class="lbl">Prazo estimado</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Role para explorar</div>
+</section>
+
+<!-- ── SOBRE ── -->
+<section id="sobre">
+  <div class="section">
+    <div class="sobre-grid">
+      <div>
+        <div class="section-eyebrow">Quem somos</div>
+        <p class="sobre-tagline">A loja de soluções digitais para quem está <em>começando</em>.</p>
+        <p class="sobre-text">
+          Apps, sistemas e plataformas prontas para resolver problemas reais do seu negócio. Desenvolvemos tecnologia sob medida, com linguagem humana e parceria de verdade — do discovery à entrega, e além.
+        </p>
+        <a href="https://meuappstore.com.br" target="_blank" class="sobre-url">meuappstore.com.br</a>
+      </div>
+      <div class="pilares">
+        <div class="pilar">
+          <div class="pilar-icon">🛠️</div>
+          <div class="pilar-title">Desenvolvimento sob medida</div>
+          <div class="pilar-desc">Sistemas, sites e apps personalizados — sem padrão engessado.</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon">🚀</div>
+          <div class="pilar-title">Produtos prontos</div>
+          <div class="pilar-desc">Portfólio de soluções que já funcionam e adaptamos rapidamente.</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon">🤝</div>
+          <div class="pilar-title">Parceria de longo prazo</div>
+          <div class="pilar-desc">Não entregamos e sumimos. Estamos no suporte e na evolução.</div>
+        </div>
+        <div class="pilar">
+          <div class="pilar-icon">💡</div>
+          <div class="pilar-title">Linguagem humana</div>
+          <div class="pilar-desc">Falamos como parceiro de negócio, não como empresa de TI.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIVISOR 01 ── -->
+<div class="divisor">
+  <div class="divisor-num">01</div>
+  <div class="divisor-content">
+    <div class="divisor-label">Diagnóstico</div>
+    <div class="divisor-title">Entendemos o seu negócio</div>
+    <div class="divisor-sub">Dores mapeadas antes de qualquer linha de código</div>
+  </div>
+</div>
+
+<!-- ── DORES ── -->
+<section id="dores">
+  <div class="section">
+    <div class="section-eyebrow">Diagnóstico</div>
+    <h2 class="section-title">O que está travando a <em>Acquarello</em> hoje</h2>
+    <p class="section-desc">Lemos o documento compartilhado e mapeamos as dores reais. Construímos a proposta em cima delas — não de uma solução genérica.</p>
+    <div class="dores-grid">
+      <div class="dore-card reveal">
+        <div class="dore-tag critico">⚠ Crítico</div>
+        <div class="dore-body">
+          <div class="dore-title">Agendamento manual</div>
+          <div class="dore-desc">Risco de conflito de datas, perda de reservas e retrabalho constante pelo WhatsApp. Sem bloqueio automático, o problema se repete.</div>
+        </div>
+      </div>
+      <div class="dore-card reveal">
+        <div class="dore-tag critico">⚠ Crítico</div>
+        <div class="dore-body">
+          <div class="dore-title">Contratos em papel</div>
+          <div class="dore-desc">Processo demorado, sujeito a erro e sem proteção jurídica de assinatura formal. Risco real em caso de cancelamento.</div>
+        </div>
+      </div>
+      <div class="dore-card reveal">
+        <div class="dore-tag importante">! Importante</div>
+        <div class="dore-body">
+          <div class="dore-title">Orçamento calculado na mão</div>
+          <div class="dore-desc">Pacote + extras + parcelamento sem sistema gera erros de margem e retrabalho na hora da venda.</div>
+        </div>
+      </div>
+      <div class="dore-card reveal">
+        <div class="dore-tag importante">! Importante</div>
+        <div class="dore-body">
+          <div class="dore-title">Leads sem acompanhamento</div>
+          <div class="dore-desc">Sem CRM, interessados somem sem follow-up. Taxa de conversão cai e o Leonardo não sabe quantas vendas perdeu.</div>
+        </div>
+      </div>
+      <div class="dore-card reveal">
+        <div class="dore-tag evolucao">↗ Evolução</div>
+        <div class="dore-body">
+          <div class="dore-title">Zero visão de dados</div>
+          <div class="dore-desc">Sem relatórios, não há como saber quais pacotes vendem mais, quais datas são mais procuradas ou qual é a receita real.</div>
+        </div>
+      </div>
+      <div class="dore-card reveal">
+        <div class="dore-tag evolucao">↗ Evolução</div>
+        <div class="dore-body">
+          <div class="dore-title">Sem presença digital</div>
+          <div class="dore-desc">O Instagram não substitui um site com portfólio de festas, tabela de preços e botão de reserva integrado ao sistema.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIVISOR 02 ── -->
+<div class="divisor">
+  <div class="divisor-num">02</div>
+  <div class="divisor-content">
+    <div class="divisor-label">Portfólio</div>
+    <div class="divisor-title">Soluções que vão trabalhar juntas</div>
+    <div class="divisor-sub">CRM Vetor em destaque · mais o portfólio completo do Meu App Store</div>
+  </div>
+</div>
+
+<!-- ── CRM VETOR ── -->
+<section id="crm">
+  <div class="section">
+    <div class="crm-badge">Lançamento · Produto principal desta proposta</div>
+    <h2 class="crm-title"><em>CRM Vetor</em></h2>
+    <p class="crm-sub">O CRM feito para pequenos negócios que querem crescer com organização — do primeiro contato até o pós-evento, tudo em um só lugar.</p>
+    <div class="crm-grid">
+      <div class="crm-card reveal">
+        <div class="crm-card-icon">🎯</div>
+        <div class="crm-card-title">Funil visual de leads</div>
+        <div class="crm-card-desc">Acompanhe cada cliente desde o primeiro contato até a festa realizada. Status claro, sem sumiço.</div>
+      </div>
+      <div class="crm-card reveal">
+        <div class="crm-card-icon">📅</div>
+        <div class="crm-card-title">Agenda integrada</div>
+        <div class="crm-card-desc">Visualização por dia, semana e mês. Bloqueio automático de conflitos de horário e tempo de montagem.</div>
+      </div>
+      <div class="crm-card reveal">
+        <div class="crm-card-icon">💬</div>
+        <div class="crm-card-title">Histórico de atendimento</div>
+        <div class="crm-card-desc">Todo contato registrado: WhatsApp, e-mail, ligação. Nunca perca o contexto de uma negociação.</div>
+      </div>
+      <div class="crm-card reveal">
+        <div class="crm-card-icon">📈</div>
+        <div class="crm-card-title">Relatórios de conversão</div>
+        <div class="crm-card-desc">Taxa de fechamento, pacotes mais vendidos e sazonalidade — visão de negócio, não só agenda.</div>
+      </div>
+      <div class="crm-card reveal">
+        <div class="crm-card-icon">🔔</div>
+        <div class="crm-card-title">Alertas e follow-up</div>
+        <div class="crm-card-desc">O sistema avisa quando um lead ficou parado e quando é hora de retomar o contato.</div>
+      </div>
+      <div class="crm-card reveal">
+        <div class="crm-card-icon">📱</div>
+        <div class="crm-card-title">Acesso pelo celular</div>
+        <div class="crm-card-desc">Dashboard responsivo. Leonardo acompanha tudo de qualquer lugar, sem precisar de TI ou computador fixo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTFÓLIO ── -->
+<section id="portfolio" class="section-alt">
+  <div class="section">
+    <div class="section-eyebrow">Portfólio</div>
+    <h2 class="section-title">Mais soluções do <em>Meu App Store</em></h2>
+    <p class="section-desc">Cada produto pode ser contratado separadamente ou integrado ao pacote completo da Acquarello.</p>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-strip"></div>
+        <div class="portfolio-body">
+          <div class="portfolio-icon">🌐</div>
+          <div class="portfolio-tag">Web</div>
+          <div class="portfolio-name">Sites institucionais</div>
+          <div class="portfolio-desc">Presença digital profissional com portfólio de festas, tabela de preços e formulário integrado ao CRM Vetor.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-strip brand"></div>
+        <div class="portfolio-body">
+          <div class="portfolio-icon">📝</div>
+          <div class="portfolio-tag">Automação</div>
+          <div class="portfolio-name">Contratos automáticos</div>
+          <div class="portfolio-desc">Geração de PDF com dados do cliente, valores e cláusulas. Envio e assinatura digital integrados (Autentique).</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-strip"></div>
+        <div class="portfolio-body">
+          <div class="portfolio-icon">🧮</div>
+          <div class="portfolio-tag">Ferramenta</div>
+          <div class="portfolio-name">Orçamentos automáticos</div>
+          <div class="portfolio-desc">Calculadora de pacotes + extras + parcelamento sem erro. Sugere o pacote automaticamente pelo número de crianças.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-strip brand"></div>
+        <div class="portfolio-body">
+          <div class="portfolio-icon">✅</div>
+          <div class="portfolio-tag">Operação</div>
+          <div class="portfolio-name">Checklists operacionais</div>
+          <div class="portfolio-desc">Lista automática por festa com itens, equipe, alergias e extras contratados. Alertas para a equipe de execução.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-strip"></div>
+        <div class="portfolio-body">
+          <div class="portfolio-icon">💬</div>
+          <div class="portfolio-tag">Comunicação</div>
+          <div class="portfolio-name">Mensagens automáticas</div>
+          <div class="portfolio-desc">Disparo automático de confirmação, orientações para convidados e mensagem pós-evento via WhatsApp.</div>
+        </div>
+      </div>
+      <div class="portfolio-card reveal">
+        <div class="portfolio-strip dark"></div>
+        <div class="portfolio-body">
+          <div class="portfolio-icon">👗</div>
+          <div class="portfolio-tag">Vertical · Moda</div>
+          <div class="portfolio-name">ShowroomOS</div>
+          <div class="portfolio-desc">Sistema de gestão para showrooms de moda. Catálogos, pedidos, clientes e relatórios — produto vertical do portfólio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIVISOR 03 ── -->
+<div class="divisor">
+  <div class="divisor-num">03</div>
+  <div class="divisor-content">
+    <div class="divisor-label">A Proposta</div>
+    <div class="divisor-title">Roadmap de entrega</div>
+    <div class="divisor-sub">Discovery → Site → CRM Vetor → Contrato → Operação</div>
+  </div>
+</div>
+
+<!-- ── ROADMAP ── -->
+<section id="roadmap" class="section-alt">
+  <div class="section">
+    <div class="section-eyebrow">Roadmap</div>
+    <h2 class="section-title">5 fases, <em>3 a 4 meses</em></h2>
+    <p class="section-desc">Passe o mouse sobre cada fase para ver os detalhes. O projeto começa sempre pelo discovery — construir sem entender é o maior desperdício em tecnologia.</p>
+    <div class="roadmap">
+      <div class="fase">
+        <div class="fase-head t0">
+          <div class="fase-num">Fase 0 · 2 semanas</div>
+          <div class="fase-name">Discovery</div>
+          <div class="fase-prazo">Mapeamento e requisitos</div>
+        </div>
+        <div class="fase-items">
+          <div class="fase-item">Sessões com Leonardo (presencial ou online)</div>
+          <div class="fase-item">Fluxo AS IS do atendimento atual</div>
+          <div class="fase-item">Validação de módulos e prioridades</div>
+          <div class="fase-item">Requisitos aprovados e assinados</div>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-head t1">
+          <div class="fase-num">Fase 1 · 3 semanas</div>
+          <div class="fase-name">Site + presença</div>
+          <div class="fase-prazo">Captação de leads online</div>
+        </div>
+        <div class="fase-items">
+          <div class="fase-item">Site institucional profissional</div>
+          <div class="fase-item">Portfólio e tabela de pacotes</div>
+          <div class="fase-item">Formulário → CRM Vetor</div>
+          <div class="fase-item">Integração WhatsApp Business</div>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-head t2">
+          <div class="fase-num">Fase 2 · 5 semanas</div>
+          <div class="fase-name">CRM Vetor</div>
+          <div class="fase-prazo">Coração operacional</div>
+        </div>
+        <div class="fase-items">
+          <div class="fase-item">Funil de leads completo</div>
+          <div class="fase-item">Agenda com bloqueio automático</div>
+          <div class="fase-item">Orçamento + extras automáticos</div>
+          <div class="fase-item">Formulário de dados do cliente</div>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-head t3">
+          <div class="fase-num">Fase 3 · 3 semanas</div>
+          <div class="fase-name">Contrato + Checklist</div>
+          <div class="fase-prazo">Do papel ao digital</div>
+        </div>
+        <div class="fase-items">
+          <div class="fase-item">PDF de contrato automático</div>
+          <div class="fase-item">Assinatura digital (Autentique)</div>
+          <div class="fase-item">Checklist automático por festa</div>
+          <div class="fase-item">Alertas de alergias para equipe</div>
+        </div>
+      </div>
+      <div class="fase">
+        <div class="fase-head t4">
+          <div class="fase-num">Fase 4 · 2 semanas</div>
+          <div class="fase-name">Relatórios + Treino</div>
+          <div class="fase-prazo">Autonomia total</div>
+        </div>
+        <div class="fase-items">
+          <div class="fase-item">Dashboard de faturamento</div>
+          <div class="fase-item">WhatsApp automático</div>
+          <div class="fase-item">Treinamento gravado da equipe</div>
+          <div class="fase-item">Manual em linguagem simples</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DISCOVERY BLOCO ── -->
+<section id="discovery">
+  <div class="section">
+    <div class="section-eyebrow" style="color:var(--teal);">Por que começar aqui?</div>
+    <h2 class="section-title" style="color:var(--white);">Fase 0 — <em>Discovery</em></h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.5);">O documento compartilhado pelo Leonardo é excelente como visão de negócio. O discovery traduz isso em requisitos técnicos concretos — sem surpresas no meio do caminho.</p>
+    <div class="discovery-grid">
+      <div class="discovery-card reveal">
+        <div class="discovery-icon">🗺️</div>
+        <div class="discovery-title">Mapeamento AS IS</div>
+        <div class="discovery-desc">Como a Acquarello funciona hoje — do WhatsApp até a festa. Identificamos gargalos, riscos e oportunidades antes de escrever uma linha de código.</div>
+      </div>
+      <div class="discovery-card reveal">
+        <div class="discovery-icon">🎯</div>
+        <div class="discovery-title">Validação de prioridades</div>
+        <div class="discovery-desc">O documento é uma ótima base, mas o discovery define o que vai primeiro, o que pode esperar e o que pode ser simplificado sem perder valor.</div>
+      </div>
+      <div class="discovery-card reveal">
+        <div class="discovery-icon">💬</div>
+        <div class="discovery-title">Alinhamento de expectativas</div>
+        <div class="discovery-desc">Prazo, escopo e investimento definidos com clareza. Sem surpresa no meio do caminho — para o Leonardo nem para o Meu App Store.</div>
+      </div>
+      <div class="discovery-card reveal">
+        <div class="discovery-icon">📋</div>
+        <div class="discovery-title">Requisitos aprovados</div>
+        <div class="discovery-desc">Saímos do discovery com um documento assinado. A proposta técnica definitiva vem a seguir — construída em cima do que foi validado juntos.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DIVISOR 04 ── -->
+<div class="divisor">
+  <div class="divisor-num">04</div>
+  <div class="divisor-content">
+    <div class="divisor-label">Investimento</div>
+    <div class="divisor-title">Valores por fase</div>
+    <div class="divisor-sub">Proposta definitiva sai após o discovery</div>
+  </div>
+</div>
+
+<!-- ── INVESTIMENTO ── -->
+<section id="investimento" class="section-alt">
+  <div class="section">
+    <div class="section-eyebrow">Investimento</div>
+    <h2 class="section-title">Quanto vai <em>custar</em>?</h2>
+    <p class="section-desc">Valores de referência. O escopo definitivo e os preços finais são entregues após a fase de discovery, garantindo que você pague exatamente pelo que precisa.</p>
+    <div class="inv-grid">
+      <div>
+        <div class="inv-table">
+          <div class="inv-row">
+            <div class="inv-fase c0">Fase 0</div>
+            <div class="inv-nome">Discovery e mapeamento</div>
+            <div class="inv-val">R$ 1.500</div>
+          </div>
+          <div class="inv-row">
+            <div class="inv-fase c1">Fase 1</div>
+            <div class="inv-nome">Site institucional</div>
+            <div class="inv-val">R$ 2.500</div>
+          </div>
+          <div class="inv-row">
+            <div class="inv-fase c2">Fase 2</div>
+            <div class="inv-nome">CRM Vetor + Agendamento + Orçamento</div>
+            <div class="inv-val">R$ 5.000</div>
+          </div>
+          <div class="inv-row">
+            <div class="inv-fase c3">Fase 3</div>
+            <div class="inv-nome">Contrato automático + Checklist</div>
+            <div class="inv-val">R$ 3.500</div>
+          </div>
+          <div class="inv-row">
+            <div class="inv-fase c4">Fase 4</div>
+            <div class="inv-nome">Relatórios + WhatsApp + Treinamento</div>
+            <div class="inv-val">R$ 2.500</div>
+          </div>
+          <div class="inv-total">
+            <div class="inv-total-label">Total setup completo</div>
+            <div class="inv-total-val">R$ 15.000</div>
+          </div>
+        </div>
+        <div class="inv-cond" style="margin-top:1rem;">
+          💳 <strong>Condições sugeridas:</strong> 30% na entrada · 40% ao lançar as Fases 2 e 3 · 30% na entrega final e treinamento
+        </div>
+      </div>
+      <div class="inv-side">
+        <div class="inv-card">
+          <div class="inv-card-head">Suporte &amp; evolução mensal</div>
+          <div class="inv-card-body">
+            <div class="inv-plano">
+              <div class="inv-plano-name">Plano Básico</div>
+              <div class="inv-plano-sub">Correções + suporte técnico</div>
+              <div class="inv-plano-val">R$ 397<small style="font-size:0.9rem;font-family:var(--font-body);font-weight:400;color:var(--muted)">/mês</small></div>
+            </div>
+            <div class="inv-plano">
+              <div class="inv-plano-name">Plano Evolução</div>
+              <div class="inv-plano-sub">Suporte + melhorias mensais</div>
+              <div class="inv-plano-val">R$ 597<small style="font-size:0.9rem;font-family:var(--font-body);font-weight:400;color:var(--muted)">/mês</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROI ── -->
+<section id="roi">
+  <div class="section">
+    <div class="section-eyebrow" style="color:var(--teal);">Por que vale investir?</div>
+    <h2 class="section-title" style="color:var(--white);">O sistema se <em>paga sozinho</em></h2>
+    <div class="roi-grid">
+      <div class="roi-card reveal">
+        <div class="roi-num">15+</div>
+        <div class="roi-label">festas para pagar o setup</div>
+        <div class="roi-detail">Com ticket médio de R$ 1.000, o investimento se paga em poucos meses de operação</div>
+      </div>
+      <div class="roi-card reveal">
+        <div class="roi-num">4h</div>
+        <div class="roi-label">economizadas por evento</div>
+        <div class="roi-detail">Só no processo manual de orçamento, contrato e checklist — tempo que vira vendas</div>
+      </div>
+      <div class="roi-card reveal">
+        <div class="roi-num">0</div>
+        <div class="roi-label">conflitos de agendamento</div>
+        <div class="roi-detail">Bloqueio automático de datas elimina esse risco completamente</div>
+      </div>
+      <div class="roi-card reveal">
+        <div class="roi-num">100%</div>
+        <div class="roi-label">contratos com validade jurídica</div>
+        <div class="roi-detail">Assinatura digital integrada via Autentique em todos os eventos</div>
+      </div>
+    </div>
+    <div class="roi-banner reveal">
+      <div class="roi-banner-title">O sistema não é um custo — é a estrutura para a Acquarello crescer.</div>
+      <div class="roi-banner-desc">Com agenda integrada, CRM Vetor, contratos automáticos e relatórios, Leonardo passa de "apagar incêndio" para "gerenciar um negócio que escala". Cada ferramenta foi escolhida para o contexto específico do spa infantil — não é uma solução genérica.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRÓXIMOS PASSOS ── -->
+<section id="passos">
+  <div class="section">
+    <div class="section-eyebrow" style="color:var(--teal);">O que fazer agora?</div>
+    <h2 class="section-title" style="color:var(--white);">Próximos <em>passos</em></h2>
+    <p class="section-desc" style="color:rgba(255,255,255,0.5);">Três movimentos para sair do papel para a realidade — sem burocracia.</p>
+    <div class="passos-list">
+      <div class="passo reveal">
+        <div class="passo-num">01</div>
+        <div>
+          <div class="passo-title">Aprovação da proposta</div>
+          <div class="passo-desc">Leonardo revisa, tira dúvidas e confirma que a direção está certa para o negócio da Acquarello. Sem compromisso técnico ainda — apenas alinhamento.</div>
+        </div>
+      </div>
+      <div class="passo reveal">
+        <div class="passo-num">02</div>
+        <div>
+          <div class="passo-title">Início do Discovery</div>
+          <div class="passo-desc">Agendamos 2 a 3 sessões (presencial em Aracaju ou online) para mapear o fluxo atual de atendimento e validar os requisitos definitivos. Entregável: documento de escopo aprovado.</div>
+        </div>
+      </div>
+      <div class="passo reveal">
+        <div class="passo-num">03</div>
+        <div>
+          <div class="passo-title">Proposta técnica final + contrato</div>
+          <div class="passo-desc">Com o discovery concluído, entregamos o escopo detalhado, o cronograma de entregas e o contrato de desenvolvimento. A partir daí, construímos juntos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-logo">Meu <span>App</span> Store</div>
+  <div class="footer-url">meuappstore.com.br</div>
+  <div class="footer-copy">Proposta preparada para Acquarello Spa Infantil · Leonardo Moradillo · 2025</div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const scrollTop = document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress-bar').style.width = (scrollTop / docHeight * 100) + '%';
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth nav highlight
+const sections = document.querySelectorAll('section[id], div.divisor');
+const links = document.querySelectorAll('.nav-links a');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.style.borderBottomColor = 'transparent');
+      const link = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (link) link.style.borderBottomColor = 'var(--brand)';
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('section[id]').forEach(s => io.observe(s));
+</script>
+</body>
+</html>
